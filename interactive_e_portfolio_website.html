@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My E-Portfolio | Creative & Academic Archive</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#070d0c',
+            deepSlate: '#0c1614',
+            emeraldGlow: '#10b981',
+            tealAccent: '#14b8a6',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CUSTOM STYLES & TOPOGRAPHIC CONTOUR PATTERN
+       ========================================================================== */
+    body {
+      background-color: #070d0c;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Dark Slate / Emerald Topographic Contour Line SVG Background */
+    .topo-bg {
+      background-color: #070d0c;
+      background-image: url("data:image/svg+xml,%3Csvg width='600' height='600' viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2310b981' stroke-opacity='0.075' stroke-width='1.2'%3E%3Cpath d='M-50 120 C 80 40, 180 220, 320 140 C 460 60, 520 190, 650 110'/%3E%3Cpath d='M-50 160 C 90 80, 190 260, 330 180 C 470 100, 530 230, 650 150'/%3E%3Cpath d='M-50 200 C 100 120, 200 300, 340 220 C 480 140, 540 270, 650 190'/%3E%3Cpath d='M-50 240 C 110 160, 210 340, 350 260 C 490 180, 550 310, 650 230'/%3E%3Cpath d='M-50 280 C 120 200, 220 380, 360 300 C 500 220, 560 350, 650 270'/%3E%3Cpath d='M-50 360 C 70 430, 210 310, 310 410 C 410 510, 510 380, 650 450'/%3E%3Cpath d='M-50 400 C 80 470, 220 350, 320 450 C 420 550, 520 420, 650 490'/%3E%3Cpath d='M-50 440 C 90 510, 230 390, 330 490 C 430 590, 530 460, 650 530'/%3E%3Cpath d='M-50 480 C 100 550, 240 430, 340 530 C 440 630, 540 500, 650 570'/%3E%3Cpath d='M140 -30 C 210 70, 90 150, 190 230 C 290 310, 170 420, 260 520'/%3E%3Cpath d='M420 -30 C 360 90, 490 170, 390 270 C 290 370, 440 470, 370 610'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 600px 600px;
+      background-attachment: fixed;
+    }
+
+    /* Mascot Floating & Hover Wave Animation */
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes mascotWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      75% { transform: rotate(18deg); }
+    }
+    .mascot-float {
+      animation: mascotFloat 3s ease-in-out infinite;
+    }
+    .mascot-trigger:hover .mascot-arm {
+      transform-origin: 75% 65%;
+      animation: mascotWave 0.6s ease-in-out infinite;
+    }
+    .mascot-trigger:hover .mascot-body {
+      transform: scale(1.08);
+    }
+
+    /* Ambient Firefly Particles */
+    @keyframes fireflyDrift {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.25;
+      }
+      50% {
+        transform: translate(var(--dx, 18px), var(--dy, -26px)) scale(1.35);
+        opacity: 0.95;
+      }
+    }
+    .firefly {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #6ee7b7 0%, #10b981 55%, transparent 100%);
+      box-shadow: 0 0 12px 2px rgba(16, 185, 129, 0.65);
+      animation: fireflyDrift var(--dur, 6s) ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* 3D Glowing Folder Card Styling */
+    .folder-card {
+      perspective: 1000px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .folder-card:hover {
+      transform: translateY(-6px);
+    }
+    .folder-paper {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .folder-card:hover .folder-paper-1 {
+      transform: translateY(-10px) rotate(-3deg);
+    }
+    .folder-card:hover .folder-paper-2 {
+      transform: translateY(-14px) rotate(3deg);
+    }
+    .folder-card.active-folder .folder-paper-1 {
+      transform: translateY(-12px) rotate(-4deg);
+    }
+    .folder-card.active-folder .folder-paper-2 {
+      transform: translateY(-16px) rotate(4deg);
+    }
+
+    /* Polaroid Photo Collage Cards */
+    .polaroid-card {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, z-index 0s;
+    }
+    .polaroid-card:hover {
+      transform: rotate(0deg) scale(1.06) translateY(-6px) !important;
+      z-index: 30;
+      box-shadow: 0 24px 48px -12px rgba(16, 185, 129, 0.25), 0 12px 24px -8px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Edit Mode Editable Highlight */
+    body.edit-mode-active [data-editable] {
+      outline: 1.5px dashed rgba(16, 185, 129, 0.75);
+      outline-offset: 4px;
+      border-radius: 6px;
+      cursor: text;
+      transition: outline-color 0.2s ease, background-color 0.2s ease;
+    }
+    body.edit-mode-active [data-editable]:hover,
+    body.edit-mode-active [data-editable]:focus {
+      background-color: rgba(16, 185, 129, 0.08);
+      outline-color: #34d399;
+    }
+  </style>
+</head>
+<body class="topo-bg antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- ========================================================================
+       1. FLOATING PILL-SHAPED GLASSMORPHIC NAVIGATION BAR + MASCOT
+       ======================================================================== -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-4 flex justify-center pointer-events-none">
+    <nav aria-label="Primary Navigation" class="pointer-events-auto flex items-center gap-1 sm:gap-2 px-3 py-2 rounded-full bg-slate-900/75 backdrop-blur-xl border border-emerald-500/25 shadow-[0_10px_40px_rgba(0,0,0,0.65)] max-w-full">
+      
+      <!-- Interactive Animated SVG Mascot on the Left -->
+      <a href="#home" class="mascot-trigger flex items-center gap-2 pr-2 pl-1 group focus:outline-none" title="Back to Top">
+        <div class="relative w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500/20 to-teal-500/10 border border-emerald-400/40 flex items-center justify-center shadow-inner">
+          <svg class="w-7 h-7 mascot-float mascot-body transition-transform duration-300" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cute Glowing Sprout Antenna -->
+            <path d="M32 14V7" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+            <path d="M32 9C32 9 38 4 42 8C45 11 39 14 32 11" fill="#10b981"/>
+            <!-- Ghost/Spirit Hood Body -->
+            <path d="M16 34C16 22.9543 23.1634 14 32 14C40.8366 14 48 22.9543 48 34V47C48 49.5 45.5 50.5 43.5 49C41.5 47.5 39.5 47.5 37.5 49C35.5 50.5 33.5 50.5 32 49C30.5 47.5 28.5 47.5 26.5 49C24.5 50.5 22.5 50.5 20.5 49C18.5 47.5 16 49.5 16 47V34Z" fill="#f8fafc"/>
+            <!-- Visor Face -->
+            <rect x="21" y="25" width="22" height="13" rx="6.5" fill="#0f172a"/>
+            <!-- Expressive Glowing Eyes -->
+            <circle cx="27.5" cy="31.5" r="2.3" fill="#34d399"/>
+            <circle cx="36.5" cy="31.5" r="2.3" fill="#34d399"/>
+            <!-- Rosy Cheeks -->
+            <circle cx="24" cy="34.5" r="1.3" fill="#fb7185" fill-opacity="0.7"/>
+            <circle cx="40" cy="34.5" r="1.3" fill="#fb7185" fill-opacity="0.7"/>
+            <!-- Waving Little Hand -->
+            <path class="mascot-arm" d="M48 35C52 33 55 29 53 26C51 24 48 27 47 31" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="hidden md:inline font-display font-bold text-sm tracking-tight text-white group-hover:text-emerald-300 transition-colors" data-editable>
+          alex.folio
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="flex items-center gap-0.5 sm:gap-1 text-xs sm:text-sm font-medium">
+        <a href="#home" data-nav="home" class="nav-pill px-3 py-1.5 rounded-full bg-emerald-500 text-slate-950 font-semibold transition-all duration-200">
+          Home
+        </a>
+        <a href="#about" data-nav="about" class="nav-pill px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-white/5 transition-all duration-200">
+          About
+        </a>
+        <a href="#archive" data-nav="archive" class="nav-pill px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-white/5 transition-all duration-200">
+          Archive
+        </a>
+        <a href="#gallery" data-nav="gallery" class="nav-pill px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-white/5 transition-all duration-200">
+          Gallery
+        </a>
+        <a href="#guestbook" data-nav="guestbook" class="nav-pill px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-white/5 transition-all duration-200">
+          Guestbook
+        </a>
+      </div>
+
+      <!-- Quick Customize / Edit Mode Toggle Button -->
+      <button id="toggleEditModeBtn" type="button" title="Toggle Live Text Edit & Customization Guide" class="ml-1 p-2 rounded-full bg-slate-800/90 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 transition-colors flex items-center gap-1.5 text-xs font-medium">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <span class="hidden lg:inline">Customize</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Floating Edit Mode Banner (Hidden by default until user clicks Customize) -->
+  <div id="editModeBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm p-4 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-emerald-500/40 shadow-2xl text-xs text-slate-200 space-y-2.5">
+    <div class="flex items-center justify-between">
+      <span class="font-display font-bold text-emerald-400 flex items-center gap-1.5 text-sm">
+        <i data-lucide="wand-2" class="w-4 h-4"></i> Quick Customize Mode
+      </span>
+      <button id="closeEditBanner" class="text-slate-400 hover:text-white p-1 rounded-lg">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <p class="text-slate-300 leading-relaxed">
+      Click any outlined text on the page to edit your name, bio, or titles live! To make changes permanent before deploying to <strong class="text-white">Vercel</strong>, open <code class="text-emerald-300 bg-slate-800 px-1 py-0.5 rounded">index.html</code> and edit the marked sections.
+    </p>
+    <div class="flex items-center gap-2 pt-1">
+      <button id="resetEditsBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors">
+        Reset Edits
+      </button>
+      <button id="exportHtmlBtn" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold transition-colors flex items-center gap-1">
+        <i data-lucide="download" class="w-3.5 h-3.5"></i> Save Updated HTML
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. LAYERED PARALLAX-STYLE ILLUSTRATED HERO HEADER
+       ======================================================================== -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center pt-24 pb-20 overflow-hidden">
+    <!-- Atmospheric Radial Glow -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.18)_0%,_rgba(7,13,12,0.4)_55%,_#070d0c_100%)] pointer-events-none"></div>
+
+    <!-- Ambient Fireflies Container (Populated by JS) -->
+    <div id="firefliesContainer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+    <!-- Layered Parallax Mountain & Forest Silhouettes SVG -->
+    <div class="absolute inset-x-0 bottom-0 h-[62vh] pointer-events-none select-none overflow-hidden">
+      <!-- Distant Mist & Moon Glow -->
+      <div id="parallaxMoon" class="absolute left-1/2 -translate-x-1/2 top-4 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-emerald-400/10 blur-3xl"></div>
+
+      <!-- Back Mountain Ridge (Slow Parallax) -->
+      <svg id="parallaxBack" class="absolute bottom-0 w-full h-full object-cover transition-transform duration-75 ease-out" viewBox="0 0 1440 480" preserveAspectRatio="none">
+        <path d="M0 320 L180 190 L360 280 L580 130 L810 260 L1040 150 L1260 250 L1440 170 L1440 480 L0 480 Z" fill="#0c1c18" opacity="0.85"/>
+      </svg>
+
+      <!-- Mid Mountain Ridge (Medium Parallax) -->
+      <svg id="parallaxMid" class="absolute bottom-0 w-full h-full object-cover transition-transform duration-75 ease-out" viewBox="0 0 1440 480" preserveAspectRatio="none">
+        <path d="M0 360 L240 240 L470 340 L720 195 L960 320 L1210 215 L1440 310 L1440 480 L0 480 Z" fill="#091512" opacity="0.95"/>
+      </svg>
+
+      <!-- Foreground Pine Forest & Framing Foliage (Fast Parallax) -->
+      <svg id="parallaxFront" class="absolute bottom-0 w-full h-full object-cover transition-transform duration-75 ease-out" viewBox="0 0 1440 480" preserveAspectRatio="none">
+        <!-- Stylized Pine Silhouettes -->
+        <path d="M0 480 L0 350 L30 310 L15 310 L45 265 L30 265 L60 220 L90 265 L75 265 L105 310 L90 310 L120 355 L155 300 L140 300 L175 245 L210 300 L195 300 L230 365 L320 390 L460 415 L640 400 L820 420 L1020 395 L1180 365 L1215 295 L1200 295 L1235 235 L1270 295 L1255 295 L1290 360 L1325 305 L1310 305 L1345 250 L1380 305 L1365 305 L1405 360 L1440 330 L1440 480 Z" fill="#070d0c"/>
+        <!-- Bottom Gradient Blend into Page Background -->
+        <defs>
+          <linearGradient id="groundFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#070d0c" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#070d0c" stop-opacity="1"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="380" width="1440" height="100" fill="url(#groundFade)"/>
+      </svg>
+    </div>
+
+    <!-- Hero Foreground Content -->
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      <!-- Availability Status Pill -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-medium mb-6 backdrop-blur-md">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+        </span>
+        <span data-editable>Open for Internships, Collaborations & Projects</span>
+      </div>
+
+      <!-- Bold Welcome Headline -->
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl tracking-tight text-white leading-[1.08] mb-5 drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+        <span class="block text-slate-300 text-xl sm:text-2xl md:text-3xl font-semibold tracking-normal mb-2" data-editable>
+          Welcome to my digital space
+        </span>
+        <span data-editable>Hi, I'm </span>
+        <span class="bg-gradient-to-r from-emerald-300 via-teal-200 to-emerald-400 bg-clip-text text-transparent" data-editable>
+          Alex Rivera
+        </span>
+      </h1>
+
+      <!-- Role Subtitle -->
+      <p class="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg md:text-xl leading-relaxed mb-9 font-normal" data-editable>
+        Information Technology Student, UI/UX Enthusiast & Educator crafting thoughtful digital experiences, academic research, and interactive web applications.
+      </p>
+
+      <!-- Primary Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#archive" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-sm sm:text-base shadow-[0_0_30px_rgba(16,185,129,0.4)] hover:shadow-[0_0_40px_rgba(16,185,129,0.65)] transition-all duration-300 flex items-center justify-center gap-2">
+          <i data-lucide="folder-open" class="w-5 h-5"></i>
+          <span>Explore Archive</span>
+        </a>
+        <button id="downloadCvBtn" type="button" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-700/80 hover:border-emerald-500/50 backdrop-blur-md font-display font-semibold text-sm sm:text-base transition-all duration-300 flex items-center justify-center gap-2">
+          <i data-lucide="file-down" class="w-5 h-5 text-emerald-400"></i>
+          <span>Download CV</span>
+        </button>
+      </div>
+
+      <!-- Scroll Down Cue -->
+      <div class="mt-16 flex justify-center">
+        <a href="#about" aria-label="Scroll to About section" class="p-2.5 rounded-full border border-slate-700/60 bg-slate-900/50 text-slate-400 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors animate-bounce">
+          <i data-lucide="chevron-down" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. ABOUT ME SECTION (PROFILE CARD, BIO, EDUCATION/SKILLS, STATS)
+       ======================================================================== -->
+  <section id="about" class="relative py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <!-- Section Heading -->
+    <div class="text-center mb-14">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">Introduction</span>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-white mt-2">
+        About Me
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column: Profile Card & Quick Stats -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="p-6 rounded-3xl bg-slate-900/70 backdrop-blur-xl border border-slate-800/90 shadow-2xl relative overflow-hidden group">
+          <!-- Subtle Top Corner Glow -->
+          <div class="absolute -top-20 -right-20 w-44 h-44 bg-emerald-500/15 rounded-full blur-2xl group-hover:bg-emerald-500/25 transition-colors"></div>
+
+          <!-- Profile Portrait Container -->
+          <div class="relative w-full aspect-[4/4] rounded-2xl overflow-hidden bg-slate-800 mb-6 border border-slate-700/60">
+            <!-- Replace the src URL below with your own portrait photo -->
+            <img
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/600x600/0f172a/34d399?text=Your+Photo'"
+              alt="Profile Portrait"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-display font-bold text-xl text-white" data-editable>Alex Rivera</h3>
+                <p class="text-xs text-emerald-300 font-medium" data-editable>B.S. Information Technology • Class of 2027</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+                3.92 GPA
+              </span>
+            </div>
+          </div>
+
+          <!-- Quick Stats Grid -->
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <a href="#archive" data-jump-tab="projects" class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+              <div class="font-display font-extrabold text-2xl text-emerald-400">6+</div>
+              <div class="text-xs text-slate-400 mt-0.5">Projects</div>
+            </a>
+            <a href="#archive" data-jump-tab="certificates" class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+              <div class="font-display font-extrabold text-2xl text-teal-300">8</div>
+              <div class="text-xs text-slate-400 mt-0.5">Certificates</div>
+            </a>
+            <a href="#archive" data-jump-tab="awards" class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+              <div class="font-display font-extrabold text-2xl text-amber-300">5</div>
+              <div class="text-xs text-slate-400 mt-0.5">Awards</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Bio, Education Timeline & Skills Pills -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Bio Card -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-slate-900/70 backdrop-blur-xl border border-slate-800/90 shadow-xl">
+          <h3 class="font-display font-bold text-xl text-white mb-3 flex items-center gap-2">
+            <i data-lucide="user-check" class="w-5 h-5 text-emerald-400"></i>
+            <span data-editable>My Story & Focus</span>
+          </h3>
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base mb-4" data-editable>
+            I am an undergraduate student passionate about bridging clean software engineering with human-centered design. Whether building accessible web platforms, designing interactive learning modules, or collaborating in student developer communities, I focus on creating digital solutions that feel intuitive and purposeful.
+          </p>
+          <p class="text-slate-400 leading-relaxed text-sm sm:text-base" data-editable>
+            This e-portfolio serves as a living archive of my coursework, hackathon builds, verified certifications, and milestones along my academic and creative journey.
+          </p>
+
+          <!-- Skills & Tools Pills -->
+          <div class="mt-6 pt-6 border-t border-slate-800">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Core Skills & Tools</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium">UI/UX Design (Figma)</span>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-xs font-medium">HTML / Tailwind CSS</span>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-xs font-medium">JavaScript & React</span>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-xs font-medium">Python & Data Analysis</span>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-xs font-medium">Instructional Design</span>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-xs font-medium">Technical Writing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & Experience Mini Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Education Card -->
+          <div class="p-6 rounded-3xl bg-slate-900/70 backdrop-blur-xl border border-slate-800/90">
+            <div class="flex items-center gap-2.5 mb-4">
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-display font-bold text-lg text-white">Education</h4>
+            </div>
+            <div class="space-y-4 border-l-2 border-emerald-500/30 pl-4 ml-1.5">
+              <div>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">2023 – Present</span>
+                <h5 class="font-semibold text-white text-sm mt-1.5" data-editable>State University of Technology</h5>
+                <p class="text-xs text-slate-400" data-editable>B.S. in Information Technology Education</p>
+              </div>
+              <div>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">2020 – 2023</span>
+                <h5 class="font-semibold text-white text-sm mt-1.5" data-editable>National Science High School</h5>
+                <p class="text-xs text-slate-400" data-editable>STEM & Computer Systems Track</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience Card -->
+          <div class="p-6 rounded-3xl bg-slate-900/70 backdrop-blur-xl border border-slate-800/90">
+            <div class="flex items-center gap-2.5 mb-4">
+              <div class="w-9 h-9 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-300">
+                <i data-lucide="briefcase" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-display font-bold text-lg text-white">Leadership & Roles</h4>
+            </div>
+            <div class="space-y-4 border-l-2 border-teal-500/30 pl-4 ml-1.5">
+              <div>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-300">2025 – Present</span>
+                <h5 class="font-semibold text-white text-sm mt-1.5" data-editable>Student Developer Lead</h5>
+                <p class="text-xs text-slate-400" data-editable>Campus Tech & UI/UX Community</p>
+              </div>
+              <div>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">2024 – 2025</span>
+                <h5 class="font-semibold text-white text-sm mt-1.5" data-editable>Teaching Assistant</h5>
+                <p class="text-xs text-slate-400" data-editable>Fundamentals of Web & Programming</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. INTERACTIVE ARCHIVE SECTION (3D GLOWING FOLDER TABS + ITEM GRID)
+       ======================================================================== -->
+  <section id="archive" class="relative py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">Portfolio Vault</span>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-white mt-2">
+        Interactive Archive
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mt-3">
+        Select a folder below to browse my featured projects, verified certifications, and competition awards. Click any card for full details.
+      </p>
+    </div>
+
+    <!-- 3D-Styled Glowing Folder Tabs -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto mb-14" role="tablist" aria-label="Portfolio Categories">
+      
+      <!-- Folder 1: Projects -->
+      <button type="button" role="tab" aria-selected="true" data-folder="projects" class="folder-card active-folder text-left relative pt-7 focus:outline-none group">
+        <!-- Folder Back Tab -->
+        <div class="absolute top-2 left-4 w-28 h-8 rounded-t-2xl bg-emerald-600/80 border-t border-x border-emerald-400/50 transition-colors"></div>
+        <!-- Peeking Document Sheets Inside Folder -->
+        <div class="folder-paper folder-paper-1 absolute top-4 left-7 right-10 h-16 rounded-xl bg-slate-200/90 shadow-md"></div>
+        <div class="folder-paper folder-paper-2 absolute top-3 left-10 right-7 h-16 rounded-xl bg-emerald-100/95 shadow-md"></div>
+        <!-- Folder Front Pocket -->
+        <div class="folder-front relative z-10 p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/90 border-2 border-emerald-400 shadow-[0_0_35px_rgba(16,185,129,0.28)] transition-all">
+          <div class="flex items-end justify-between mt-4">
+            <div>
+              <span class="font-display font-extrabold text-3xl text-white block">06</span>
+              <span class="font-display font-bold text-base text-emerald-300">Projects</span>
+            </div>
+            <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+              <i data-lucide="code-2" class="w-5 h-5"></i>
+            </div>
+          </div>
+        </div>
+      </button>
+
+      <!-- Folder 2: Certificates -->
+      <button type="button" role="tab" aria-selected="false" data-folder="certificates" class="folder-card text-left relative pt-7 focus:outline-none group">
+        <!-- Folder Back Tab -->
+        <div class="absolute top-2 left-4 w-28 h-8 rounded-t-2xl bg-slate-700/90 group-hover:bg-teal-600/70 border-t border-x border-slate-600/60 transition-colors"></div>
+        <!-- Peeking Document Sheets Inside Folder -->
+        <div class="folder-paper folder-paper-1 absolute top-4 left-7 right-10 h-16 rounded-xl bg-slate-300/80 shadow-md"></div>
+        <div class="folder-paper folder-paper-2 absolute top-3 left-10 right-7 h-16 rounded-xl bg-teal-100/90 shadow-md"></div>
+        <!-- Folder Front Pocket -->
+        <div class="folder-front relative z-10 p-6 rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 group-hover:border-teal-400/60 shadow-xl transition-all">
+          <div class="flex items-end justify-between mt-4">
+            <div>
+              <span class="font-display font-extrabold text-3xl text-white block">06</span>
+              <span class="font-display font-bold text-base text-slate-300 group-hover:text-teal-300 transition-colors">Certificates</span>
+            </div>
+            <div class="w-10 h-10 rounded-2xl bg-slate-800 group-hover:bg-teal-500/20 border border-slate-700 group-hover:border-teal-400/40 flex items-center justify-center text-slate-300 group-hover:text-teal-300 transition-colors">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+          </div>
+        </div>
+      </button>
+
+      <!-- Folder 3: Awards -->
+      <button type="button" role="tab" aria-selected="false" data-folder="awards" class="folder-card text-left relative pt-7 focus:outline-none group">
+        <!-- Folder Back Tab -->
+        <div class="absolute top-2 left-4 w-28 h-8 rounded-t-2xl bg-slate-700/90 group-hover:bg-amber-600/70 border-t border-x border-slate-600/60 transition-colors"></div>
+        <!-- Peeking Document Sheets Inside Folder -->
+        <div class="folder-paper folder-paper-1 absolute top-4 left-7 right-10 h-16 rounded-xl bg-slate-300/80 shadow-md"></div>
+        <div class="folder-paper folder-paper-2 absolute top-3 left-10 right-7 h-16 rounded-xl bg-amber-100/90 shadow-md"></div>
+        <!-- Folder Front Pocket -->
+        <div class="folder-front relative z-10 p-6 rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 group-hover:border-amber-400/60 shadow-xl transition-all">
+          <div class="flex items-end justify-between mt-4">
+            <div>
+              <span class="font-display font-extrabold text-3xl text-white block">04</span>
+              <span class="font-display font-bold text-base text-slate-300 group-hover:text-amber-300 transition-colors">Awards</span>
+            </div>
+            <div class="w-10 h-10 rounded-2xl bg-slate-800 group-hover:bg-amber-500/20 border border-slate-700 group-hover:border-amber-400/40 flex items-center justify-center text-slate-300 group-hover:text-amber-300 transition-colors">
+              <i data-lucide="trophy" class="w-5 h-5"></i>
+            </div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <!-- Active Category Header Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 mb-8 border-b border-slate-800/90">
+      <div class="flex items-center gap-3">
+        <span id="activeCategoryBadge" class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+          Projects
+        </span>
+        <h3 id="activeCategoryTitle" class="font-display font-bold text-xl sm:text-2xl text-white">
+          Featured Web & Academic Projects
+        </h3>
+      </div>
+      <span id="activeCategoryCount" class="text-xs text-slate-400">Showing 6 items • Click any card to inspect</span>
+    </div>
+
+    <!-- Dynamic Archive Cards Grid (Populated via JavaScript) -->
+    <div id="archiveGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-opacity duration-300">
+      <!-- Cards injected by JS -->
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. MOMENTS & GALLERY SECTION (SCATTERED POLAROID COLLAGE)
+       ======================================================================== -->
+  <section id="gallery" class="relative py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">Snapshots</span>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-white mt-2">
+        Moments & Gallery
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mt-3">
+        Highlights from campus hackathons, workshops, presentations, and community events. Hover over any polaroid to bring it into focus.
+      </p>
+    </div>
+
+    <!-- Scattered Polaroid Photo Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 px-2 sm:px-6">
+      
+      <!-- Polaroid 1 -->
+      <figure class="polaroid-card bg-slate-100 text-slate-900 p-3.5 pb-5 rounded-xl shadow-2xl border border-white/80 cursor-pointer" style="transform: rotate(-2.5deg);">
+        <div class="aspect-[4/3] rounded-lg overflow-hidden bg-slate-300 mb-3.5">
+          <img
+            src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80"
+            onerror="this.src='https://placehold.co/600x450/1e293b/34d399?text=Hackathon+Team'"
+            alt="Campus Hackathon Finals"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <figcaption class="px-1">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-emerald-700 uppercase tracking-wider mb-0.5">
+            <span>Hackathon 2026</span>
+            <span>Oct 2026</span>
+          </div>
+          <p class="font-display font-bold text-sm text-slate-900" data-editable>24-Hour Innovation Sprint Finals</p>
+        </figcaption>
+      </figure>
+
+      <!-- Polaroid 2 -->
+      <figure class="polaroid-card bg-slate-100 text-slate-900 p-3.5 pb-5 rounded-xl shadow-2xl border border-white/80 cursor-pointer" style="transform: rotate(2deg);">
+        <div class="aspect-[4/3] rounded-lg overflow-hidden bg-slate-300 mb-3.5">
+          <img
+            src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80"
+            onerror="this.src='https://placehold.co/600x450/1e293b/34d399?text=UI+UX+Workshop'"
+            alt="UI/UX Design Workshop"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <figcaption class="px-1">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-emerald-700 uppercase tracking-wider mb-0.5">
+            <span>Speaker Session</span>
+            <span>Aug 2026</span>
+          </div>
+          <p class="font-display font-bold text-sm text-slate-900" data-editable>Intro to Figma & Design Systems</p>
+        </figcaption>
+      </figure>
+
+      <!-- Polaroid 3 -->
+      <figure class="polaroid-card bg-slate-100 text-slate-900 p-3.5 pb-5 rounded-xl shadow-2xl border border-white/80 cursor-pointer" style="transform: rotate(-1.8deg);">
+        <div class="aspect-[4/3] rounded-lg overflow-hidden bg-slate-300 mb-3.5">
+          <img
+            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80"
+            onerror="this.src='https://placehold.co/600x450/1e293b/34d399?text=Research+Symposium'"
+            alt="Student Research Symposium"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <figcaption class="px-1">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-emerald-700 uppercase tracking-wider mb-0.5">
+            <span>Academic</span>
+            <span>May 2026</span>
+          </div>
+          <p class="font-display font-bold text-sm text-slate-900" data-editable>EdTech Capstone Poster Presentation</p>
+        </figcaption>
+      </figure>
+
+      <!-- Polaroid 4 -->
+      <figure class="polaroid-card bg-slate-100 text-slate-900 p-3.5 pb-5 rounded-xl shadow-2xl border border-white/80 cursor-pointer" style="transform: rotate(2.4deg);">
+        <div class="aspect-[4/3] rounded-lg overflow-hidden bg-slate-300 mb-3.5">
+          <img
+            src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80"
+            onerror="this.src='https://placehold.co/600x450/1e293b/34d399?text=Developer+Club'"
+            alt="Developer Community Meetup"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <figcaption class="px-1">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-emerald-700 uppercase tracking-wider mb-0.5">
+            <span>Community</span>
+            <span>Mar 2026</span>
+          </div>
+          <p class="font-display font-bold text-sm text-slate-900" data-editable>Campus Developer Group Kickoff</p>
+        </figcaption>
+      </figure>
+
+      <!-- Polaroid 5 -->
+      <figure class="polaroid-card bg-slate-100 text-slate-900 p-3.5 pb-5 rounded-xl shadow-2xl border border-white/80 cursor-pointer" style="transform: rotate(-2.2deg);">
+        <div class="aspect-[4/3] rounded-lg overflow-hidden bg-slate-300 mb-3.5">
+          <img
+            src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80"
+            onerror="this.src='https://placehold.co/600x450/1e293b/34d399?text=Study+Jam'"
+            alt="Cloud & Web Study Jam"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <figcaption class="px-1">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-emerald-700 uppercase tracking-wider mb-0.5">
+            <span>Mentorship</span>
+            <span>Jan 2026</span>
+          </div>
+          <p class="font-display font-bold text-sm text-slate-900" data-editable>Web Deployment & Vercel Study Jam</p>
+        </figcaption>
+      </figure>
+
+      <!-- Polaroid 6 -->
+      <figure class="polaroid-card bg-slate-100 text-slate-900 p-3.5 pb-5 rounded-xl shadow-2xl border border-white/80 cursor-pointer" style="transform: rotate(1.6deg);">
+        <div class="aspect-[4/3] rounded-lg overflow-hidden bg-slate-300 mb-3.5">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
+            onerror="this.src='https://placehold.co/600x450/1e293b/34d399?text=Award+Ceremony'"
+            alt="Regional Tech Award Ceremony"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <figcaption class="px-1">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-emerald-700 uppercase tracking-wider mb-0.5">
+            <span>Recognition</span>
+            <span>Nov 2025</span>
+          </div>
+          <p class="font-display font-bold text-sm text-slate-900" data-editable>Best Student UI/UX Design Award</p>
+        </figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. INTERACTIVE GUESTBOOK / COMMENTS + CONTACT LINKS SECTION
+       ======================================================================== -->
+  <section id="guestbook" class="relative py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">Connect & Leave a Note</span>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-white mt-2">
+        Guestbook & Contact
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mt-3">
+        Have feedback on my portfolio, want to collaborate, or just stopping by? Leave a message on the guestbook wall or reach out directly.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Column: Direct Contact & Social Links -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="p-6 sm:p-8 rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-slate-800 shadow-xl">
+          <h3 class="font-display font-bold text-xl text-white mb-2">Get in Touch</h3>
+          <p class="text-sm text-slate-400 mb-6" data-editable>
+            Feel free to message me for project inquiries, academic collaborations, or internship opportunities.
+          </p>
+
+          <!-- Direct Email Copy Card -->
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-3 mb-6">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div class="truncate">
+                <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Email Address</span>
+                <span id="contactEmailText" class="text-sm font-semibold text-white truncate block" data-editable>alex.rivera@portfolio.edu</span>
+              </div>
+            </div>
+            <button id="copyEmailBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 text-xs font-semibold transition-colors shrink-0">
+              Copy
+            </button>
+          </div>
+
+          <!-- Social Media Links Grid -->
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Find Me Online</h4>
+          <div class="grid grid-cols-2 gap-3">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-slate-950/70 hover:bg-slate-800/90 border border-slate-800 hover:border-emerald-500/40 flex items-center gap-3 transition-all group">
+              <i data-lucide="linkedin" class="w-5 h-5 text-sky-400"></i>
+              <div class="min-w-0">
+                <span class="text-sm font-semibold text-white block">LinkedIn</span>
+                <span class="text-[11px] text-slate-400 truncate block">/in/alexrivera</span>
+              </div>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-slate-950/70 hover:bg-slate-800/90 border border-slate-800 hover:border-emerald-500/40 flex items-center gap-3 transition-all group">
+              <i data-lucide="github" class="w-5 h-5 text-slate-200"></i>
+              <div class="min-w-0">
+                <span class="text-sm font-semibold text-white block">GitHub</span>
+                <span class="text-[11px] text-slate-400 truncate block">@alexrivera-dev</span>
+              </div>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-slate-950/70 hover:bg-slate-800/90 border border-slate-800 hover:border-emerald-500/40 flex items-center gap-3 transition-all group">
+              <i data-lucide="instagram" class="w-5 h-5 text-pink-400"></i>
+              <div class="min-w-0">
+                <span class="text-sm font-semibold text-white block">Instagram</span>
+                <span class="text-[11px] text-slate-400 truncate block">@alex.creates</span>
+              </div>
+            </a>
+            <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-slate-950/70 hover:bg-slate-800/90 border border-slate-800 hover:border-emerald-500/40 flex items-center gap-3 transition-all group">
+              <i data-lucide="globe" class="w-5 h-5 text-emerald-400"></i>
+              <div class="min-w-0">
+                <span class="text-sm font-semibold text-white block">Behance</span>
+                <span class="text-[11px] text-slate-400 truncate block">@alexuiux</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Guestbook Form & Live Feed -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Sign the Guestbook Form -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-slate-800 shadow-xl">
+          <h3 class="font-display font-bold text-xl text-white mb-5 flex items-center gap-2">
+            <i data-lucide="message-square-plus" class="w-5 h-5 text-emerald-400"></i>
+            <span>Sign the Guestbook</span>
+          </h3>
+
+          <form id="guestbookForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="visitorName" class="block text-xs font-semibold text-slate-300 mb-1.5">Your Name</label>
+                <input
+                  type="text"
+                  id="visitorName"
+                  required
+                  maxlength="40"
+                  placeholder="e.g., Maya Lin"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white placeholder-slate-500 outline-none transition-colors"
+                />
+              </div>
+              <div>
+                <label for="visitorMood" class="block text-xs font-semibold text-slate-300 mb-1.5">Select a Mood Badge</label>
+                <select
+                  id="visitorMood"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition-colors"
+                >
+                  <option value="✨ Inspired">✨ Inspired</option>
+                  <option value="🚀 Impressed">🚀 Impressed</option>
+                  <option value="👋 Just Visiting">👋 Just Visiting</option>
+                  <option value="🤝 Let's Collab">🤝 Let's Collab</option>
+                  <option value="💚 Great Design">💚 Great Design</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="visitorMessage" class="block text-xs font-semibold text-slate-300 mb-1.5">Your Message</label>
+              <textarea
+                id="visitorMessage"
+                rows="3"
+                required
+                maxlength="280"
+                placeholder="Write a friendly note, feedback, or greeting..."
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white placeholder-slate-500 outline-none transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-xs text-slate-500">Saved locally in your browser</span>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all flex items-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Post Message</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Live Comments Feed -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-slate-800 shadow-xl">
+          <div class="flex items-center justify-between mb-5">
+            <h4 class="font-display font-bold text-lg text-white flex items-center gap-2">
+              <span>Visitor Messages</span>
+              <span id="commentCountBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">3</span>
+            </h4>
+            <span class="text-xs text-slate-400">Latest first</span>
+          </div>
+
+          <div id="commentsFeed" class="space-y-3.5 max-h-[400px] overflow-y-auto pr-1">
+            <!-- Comments dynamically rendered here -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. FOOTER
+       ======================================================================== -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/70 backdrop-blur-md py-10 px-4 mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span class="font-display font-bold text-white" data-editable>Alex Rivera</span>
+        <span>•</span>
+        <span>Crafted for Vercel Deployment</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#home" class="hover:text-emerald-400 transition-colors">Home</a>
+        <a href="#about" class="hover:text-emerald-400 transition-colors">About</a>
+        <a href="#archive" class="hover:text-emerald-400 transition-colors">Archive</a>
+        <a href="#gallery" class="hover:text-emerald-400 transition-colors">Gallery</a>
+        <a href="#guestbook" class="hover:text-emerald-400 transition-colors">Guestbook</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       8. ARCHIVE ITEM DETAIL MODAL
+       ======================================================================== -->
+  <div id="itemModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="relative w-full max-w-xl rounded-3xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+      <!-- Modal Cover Image -->
+      <div class="relative h-52 sm:h-60 bg-slate-800">
+        <img id="modalImage" src="" alt="Preview" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent"></div>
+        <button id="closeModalBtn" type="button" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-950/80 hover:bg-emerald-500 hover:text-slate-950 text-white flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <span id="modalBadge" class="absolute bottom-4 left-6 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase tracking-wider backdrop-blur-md">
+          Category
+        </span>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6 sm:p-8">
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+          <span id="modalIssuer" class="font-medium text-emerald-400">Organization / Stack</span>
+          <span id="modalDate">2026</span>
+        </div>
+        <h3 id="modalTitle" class="font-display font-extrabold text-2xl text-white mb-3">Item Title</h3>
+        <p id="modalDescription" class="text-slate-300 text-sm leading-relaxed mb-5">
+          Detailed description goes here.
+        </p>
+
+        <!-- Tags -->
+        <div id="modalTags" class="flex flex-wrap gap-2 mb-6"></div>
+
+        <!-- Action Link -->
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+          <button id="closeModalSecondary" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition-colors">
+            Close
+          </button>
+          <a id="modalLink" href="#archive" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+            <span>View Resource</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Replaces alert() cleanly) -->
+  <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-500 text-slate-950 font-display font-bold text-sm shadow-2xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+    <span id="toastMessage">Action completed!</span>
+  </div>
+
+  <!-- ========================================================================
+       9. JAVASCRIPT: DATA, INTERACTIVITY, PARALLAX, GUESTBOOK & EDIT MODE
+       ======================================================================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    /* ------------------------------------------------------------------------
+       A. PORTFOLIO ARCHIVE DATA (Edit these objects to customize your items!)
+       ------------------------------------------------------------------------ */
+    const ARCHIVE_DATA = {
+      projects: [
+        {
+          title: 'EduPulse Learning Portal',
+          issuer: 'Web Application • React & Tailwind',
+          date: 'Oct 2026',
+          description: 'An interactive classroom companion dashboard featuring modular lesson trackers, downloadable study guides, and real-time quiz analytics built for university courses.',
+          tags: ['UI/UX', 'Frontend', 'EdTech'],
+          image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+          link: 'https://github.com'
+        },
+        {
+          title: 'EcoTrack Campus Carbon Map',
+          issuer: 'Hackathon Winner • Sustainability Tech',
+          date: 'Aug 2026',
+          description: 'Interactive campus sustainability tracker visualizing energy usage, shuttle routes, and student recycling milestones with gamified eco-badges.',
+          tags: ['Data Viz', 'JavaScript', 'Leaflet'],
+          image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+          link: 'https://github.com'
+        },
+        {
+          title: 'MedConnect Clinic Queue',
+          issuer: 'Systems Design • Full-Stack Prototype',
+          date: 'Jun 2026',
+          description: 'A streamlined appointment booking and live queue estimation web app designed to reduce waiting room congestion at local community clinics.',
+          tags: ['Product Design', 'Figma', 'Web App'],
+          image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80',
+          link: 'https://github.com'
+        },
+        {
+          title: 'Luma Study Planner App',
+          issuer: 'Mobile UI Case Study',
+          date: 'Apr 2026',
+          description: 'A minimalist Pomodoro timer and spaced-repetition flashcard planner tailored for college exam preparation, complete with dark mode.',
+          tags: ['Mobile UI', 'Prototyping', 'UX Research'],
+          image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80',
+          link: 'https://figma.com'
+        },
+        {
+          title: 'RisetIn Research Collaborator',
+          issuer: 'Academic Platform',
+          date: 'Feb 2026',
+          description: 'A peer-matching platform connecting undergraduate researchers with faculty mentors and open grant opportunities across departments.',
+          tags: ['Web Platform', 'Tailwind', 'UX'],
+          image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
+          link: 'https://github.com'
+        },
+        {
+          title: 'AlgoVisual Sorting Sandbox',
+          issuer: 'Computer Science Teaching Aid',
+          date: 'Dec 2025',
+          description: 'Step-by-step visual simulator for sorting and pathfinding algorithms created to help first-year students grasp time complexity.',
+          tags: ['Algorithms', 'Education', 'Canvas'],
+          image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80',
+          link: 'https://github.com'
+        }
+      ],
+      certificates: [
+        {
+          title: 'Google UX Design Professional Certificate',
+          issuer: 'Coursera & Google',
+          date: 'Sep 2026',
+          description: 'Completed a 7-course specialization covering user research, wireframing, low- and high-fidelity prototyping in Figma, and usability testing.',
+          tags: ['UX Research', 'Wireframing', 'Figma'],
+          image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=800&q=80',
+          link: '#'
+        },
+        {
+          title: 'Frontend Web Developer Specialization',
+          issuer: 'Dicoding Academy',
+          date: 'Jul 2026',
+          description: 'Verified competency in semantic HTML5, responsive CSS architecture, modern ES6+ JavaScript, and web accessibility standards (WCAG).',
+          tags: ['HTML/CSS', 'JavaScript', 'Accessibility'],
+          image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80',
+          link: '#'
+        },
+        {
+          title: 'Generative AI Fundamentals & Prompting',
+          issuer: 'AI Innovation Institute',
+          date: 'May 2026',
+          description: 'Certified in practical LLM integration, responsible AI workflows, and rapid web application prototyping.',
+          tags: ['Generative AI', 'Workflows', 'Tech'],
+          image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80',
+          link: '#'
+        },
+        {
+          title: 'Cloud Foundations & Deployment',
+          issuer: 'AWS Educate',
+          date: 'Mar 2026',
+          description: 'Hands-on training in cloud architecture, static web hosting, CI/CD pipelines, and serverless fundamentals.',
+          tags: ['Cloud', 'CI/CD', 'Hosting'],
+          image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
+          link: '#'
+        },
+        {
+          title: 'Instructional Design for Digital Classrooms',
+          issuer: 'University Teaching Center',
+          date: 'Jan 2026',
+          description: 'Trained in structuring interactive e-learning modules, rubrics, and multimedia assessments for blended learning environments.',
+          tags: ['Pedagogy', 'E-Learning', 'Curriculum'],
+          image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=800&q=80',
+          link: '#'
+        },
+        {
+          title: 'Data Visualization with Python',
+          issuer: 'DataCamp Verified',
+          date: 'Nov 2025',
+          description: 'Mastered exploratory data analysis and storytelling charts using Pandas, Matplotlib, and Seaborn.',
+          tags: ['Python', 'Analytics', 'Charts'],
+          image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+          link: '#'
+        }
+      ],
+      awards: [
+        {
+          title: '1st Place — National UI/UX Design Challenge',
+          issuer: 'Hology Tech Festival 2026',
+          date: 'Oct 2026',
+          description: 'Awarded Best Overall Design & User Experience among 120+ university teams for our accessible community healthcare prototype.',
+          tags: ['1st Place', 'National', 'UI/UX'],
+          image: 'https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?auto=format&fit=crop&w=800&q=80',
+          link: '#'
+        },
+        {
+          title: 'Best Student Innovation Award',
+          issuer: 'Faculty of Computer Science',
+          date: 'Jun 2026',
+          description: 'Recognized for developing an open-source visual algorithm simulator adopted by introductory programming lab sections.',
+          tags: ['Innovation', 'Academic Honor'],
+          image: 'https://images.unsplash.com/photo-1578269174936-2709b6aeb913?auto=format&fit=crop&w=800&q=80',
+          link: '#'
+        },
+        {
+          title: 'Bronze Medalist — EdTech Hackathon',
+          issuer: 'Regional Digital Youth Summit',
+          date: 'Feb 2026',
+          description: 'Built a real-time peer study room web app in 36 hours, earning 3rd place in the Education Technology track.',
+          tags: ['Bronze Medal', 'Hackathon'],
+          image: 'https://images.unsplash.com/photo-1531545514256-b1400bc00f31?auto=format&fit=crop&w=800&q=80',
+          link: '#'
+        },
+        {
+          title: 'Dean’s Academic Excellence List',
+          issuer: 'State University of Technology',
+          date: '2024 – 2026',
+          description: 'Awarded for four consecutive semesters for maintaining a GPA above 3.90 while serving as a student developer mentor.',
+          tags: ['Academic Excellence', 'Dean’s List'],
+          image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80',
+          link: '#'
+        }
+      ]
+    };
+
+    const CATEGORY_META = {
+      projects: {
+        badge: 'Projects',
+        title: 'Featured Web & Academic Projects',
+        accent: 'emerald'
+      },
+      certificates: {
+        badge: 'Certificates',
+        title: 'Verified Credentials & Courses',
+        accent: 'teal'
+      },
+      awards: {
+        badge: 'Awards',
+        title: 'Honors & Competition Milestones',
+        accent: 'amber'
+      }
+    };
+
+    /* ------------------------------------------------------------------------
+       B. TOAST HELPER (Clean replacement for alert)
+       ------------------------------------------------------------------------ */
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      }, 3000);
+    }
+
+    /* ------------------------------------------------------------------------
+       C. AMBIENT FIREFLIES & PARALLAX HERO EFFECT
+       ------------------------------------------------------------------------ */
+    function initFireflies() {
+      const container = document.getElementById('firefliesContainer');
+      const count = 22;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'firefly';
+        const size = Math.random() * 4 + 2.5;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${Math.random() * 85}%`;
+        dot.style.setProperty('--dx', `${(Math.random() - 0.5) * 60}px`);
+        dot.style.setProperty('--dy', `${-15 - Math.random() * 45}px`);
+        dot.style.setProperty('--dur', `${4 + Math.random() * 6}s`);
+        dot.style.animationDelay = `${Math.random() * 5}s`;
+        container.appendChild(dot);
+      }
+    }
+
+    function initParallax() {
+      const back = document.getElementById('parallaxBack');
+      const mid = document.getElementById('parallaxMid');
+      const front = document.getElementById('parallaxFront');
+      const moon = document.getElementById('parallaxMoon');
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y > window.innerHeight * 1.2) return;
+        if (back) back.style.transform = `translateY(${y * 0.18}px)`;
+        if (mid) mid.style.transform = `translateY(${y * 0.1}px)`;
+        if (front) front.style.transform = `translateY(${y * 0.03}px)`;
+        if (moon) moon.style.transform = `translate(-50%, ${y * 0.25}px)`;
+      }, { passive: true });
+    }
+
+    /* ------------------------------------------------------------------------
+       D. ARCHIVE FOLDER TABS & CARDS RENDERER
+       ------------------------------------------------------------------------ */
+    let currentCategory = 'projects';
+
+    function renderArchiveCategory(category) {
+      currentCategory = category;
+      const items = ARCHIVE_DATA[category] || [];
+      const meta = CATEGORY_META[category];
+      const grid = document.getElementById('archiveGrid');
+
+      // Update Header Info
+      document.getElementById('activeCategoryBadge').textContent = meta.badge;
+      document.getElementById('activeCategoryTitle').textContent = meta.title;
+      document.getElementById('activeCategoryCount').textContent = `Showing ${items.length} items • Click any card to inspect`;
+
+      // Update Folder Active Styles
+      document.querySelectorAll('.folder-card').forEach(btn => {
+        const isMatch = btn.dataset.folder === category;
+        btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        const front = btn.querySelector('.folder-front');
+        if (isMatch) {
+          btn.classList.add('active-folder');
+          front.className = 'folder-front relative z-10 p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/90 border-2 border-emerald-400 shadow-[0_0_35px_rgba(16,185,129,0.28)] transition-all';
+        } else {
+          btn.classList.remove('active-folder');
+          front.className = 'folder-front relative z-10 p-6 rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 hover:border-emerald-500/50 shadow-xl transition-all';
+        }
+      });
+
+      // Animate Grid Transition
+      grid.style.opacity = '0';
+      setTimeout(() => {
+        grid.innerHTML = items.map((item, idx) => `
+          <article
+            data-item-index="${idx}"
+            class="archive-item-card group rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-slate-800/90 hover:border-emerald-500/50 overflow-hidden shadow-xl hover:shadow-[0_16px_36px_rgba(16,185,129,0.16)] transition-all duration-300 flex flex-col cursor-pointer hover:-translate-y-1.5"
+          >
+            <div class="relative h-48 overflow-hidden bg-slate-800">
+              <img
+                src="${item.image}"
+                onerror="this.src='https://placehold.co/600x400/0f172a/34d399?text=${encodeURIComponent(item.title)}'"
+                alt="${item.title}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent"></div>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-slate-700/80 text-[11px] font-semibold text-slate-200">
+                ${item.date}
+              </span>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col">
+              <span class="text-xs font-semibold text-emerald-400 mb-1">${item.issuer}</span>
+              <h4 class="font-display font-bold text-lg text-white group-hover:text-emerald-300 transition-colors mb-2">
+                ${item.title}
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-400 line-clamp-2 mb-4 flex-1">
+                ${item.description}
+              </p>
+
+              <div class="flex items-center justify-between pt-3 border-t border-slate-800/80">
+                <div class="flex flex-wrap gap-1.5">
+                  ${item.tags.slice(0, 2).map(t => `<span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 text-[11px] font-medium">${t}</span>`).join('')}
+                </div>
+                <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 group-hover:translate-x-0.5 transition-transform">
+                  Details <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        lucide.createIcons();
+        grid.style.opacity = '1';
+
+        // Attach Click Handlers for Modal Preview
+        grid.querySelectorAll('.archive-item-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const index = Number(card.dataset.itemIndex);
+            openItemModal(ARCHIVE_DATA[currentCategory][index], meta.badge);
+          });
+        });
+      }, 150);
+    }
+
+    function openItemModal(item, categoryLabel) {
+      if (!item) return;
+      document.getElementById('modalImage').src = item.image;
+      document.getElementById('modalBadge').textContent = categoryLabel;
+      document.getElementById('modalIssuer').textContent = item.issuer;
+      document.getElementById('modalDate').textContent = item.date;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalDescription').textContent = item.description;
+      document.getElementById('modalLink').href = item.link || '#archive';
+
+      const tagsEl = document.getElementById('modalTags');
+      tagsEl.innerHTML = item.tags.map(tag => `
+        <span class="px-3 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium">
+          #${tag}
+        </span>
+      `).join('');
+
+      document.getElementById('itemModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeItemModal() {
+      document.getElementById('itemModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    /* ------------------------------------------------------------------------
+       E. GUESTBOOK / COMMENTS (WITH LOCALSTORAGE PERSISTENCE)
+       ------------------------------------------------------------------------ */
+    const STORAGE_KEY = 'eportfolio_guestbook_v1';
+    const DEFAULT_COMMENTS = [
+      {
+        name: 'Zahra Putri',
+        mood: '✨ Inspired',
+        message: 'Love the topographic background and how clean the interactive folders are! Definitely bookmarking this for inspiration.',
+        date: 'Oct 28, 2026'
+      },
+      {
+        name: 'Marcus Chen',
+        mood: '🚀 Impressed',
+        message: 'Super smooth layout and great showcase of both academic research and UI/UX projects. Wishing you the best on your capstone!',
+        date: 'Oct 25, 2026'
+      },
+      {
+        name: 'Nadia Santos',
+        mood: '💚 Great Design',
+        message: 'The floating mascot in the navbar is such a fun touch. Awesome portfolio!',
+        date: 'Oct 21, 2026'
+      }
+    ];
+
+    function loadComments() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : DEFAULT_COMMENTS;
+      } catch (e) {
+        return DEFAULT_COMMENTS;
+      }
+    }
+
+    function saveComments(comments) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
+      } catch (e) {
+        // Fallback if storage is restricted
+      }
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderComments() {
+      const comments = loadComments();
+      const feed = document.getElementById('commentsFeed');
+      const badge = document.getElementById('commentCountBadge');
+      badge.textContent = comments.length;
+
+      feed.innerHTML = comments.map(c => {
+        const initial = (c.name || 'V').trim().charAt(0).toUpperCase();
+        return `
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800/90 hover:border-slate-700 transition-colors">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-slate-950 font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+                  ${escapeHTML(initial)}
+                </div>
+                <div>
+                  <span class="font-semibold text-sm text-white block leading-tight">${escapeHTML(c.name)}</span>
+                  <span class="text-[11px] text-emerald-400 font-medium">${escapeHTML(c.mood)}</span>
+                </div>
+              </div>
+              <span class="text-[11px] text-slate-500">${escapeHTML(c.date)}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed pl-10">
+              ${escapeHTML(c.message)}
+            </p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       F. ACTIVE NAVBAR HIGHLIGHT ON SCROLL
+       ------------------------------------------------------------------------ */
+    function initScrollSpy() {
+      const sections = ['home', 'about', 'archive', 'gallery', 'guestbook'];
+      const navLinks = document.querySelectorAll('.nav-pill');
+
+      window.addEventListener('scroll', () => {
+        let current = 'home';
+        const scrollPos = window.scrollY + 220;
+
+        sections.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= scrollPos) {
+            current = id;
+          }
+        });
+
+        navLinks.forEach(link => {
+          const isMatch = link.dataset.nav === current;
+          if (isMatch) {
+            link.className = 'nav-pill px-3 py-1.5 rounded-full bg-emerald-500 text-slate-950 font-semibold transition-all duration-200';
+          } else {
+            link.className = 'nav-pill px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-white/5 transition-all duration-200';
+          }
+        });
+      }, { passive: true });
+    }
+
+    /* ------------------------------------------------------------------------
+       G. LIVE CUSTOMIZE / EDIT MODE & EXPORT HTML FOR VERCEL
+       ------------------------------------------------------------------------ */
+    function initEditMode() {
+      const toggleBtn = document.getElementById('toggleEditModeBtn');
+      const banner = document.getElementById('editModeBanner');
+      const closeBanner = document.getElementById('closeEditBanner');
+      const resetBtn = document.getElementById('resetEditsBtn');
+      const exportBtn = document.getElementById('exportHtmlBtn');
+      const editables = document.querySelectorAll('[data-editable]');
+
+      const originalTexts = Array.from(editables).map(el => el.innerHTML);
+
+      function setEditMode(enabled) {
+        if (enabled) {
+          document.body.classList.add('edit-mode-active');
+          banner.classList.remove('hidden');
+          editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+        } else {
+          document.body.classList.remove('edit-mode-active');
+          banner.classList.add('hidden');
+          editables.forEach(el => el.removeAttribute('contenteditable'));
+        }
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        const isActive = document.body.classList.contains('edit-mode-active');
+        setEditMode(!isActive);
+      });
+
+      closeBanner.addEventListener('click', () => setEditMode(false));
+
+      resetBtn.addEventListener('click', () => {
+        editables.forEach((el, i) => {
+          el.innerHTML = originalTexts[i];
+        });
+        showToast('Restored original template text');
+      });
+
+      exportBtn.addEventListener('click', () => {
+        // Temporarily disable edit attributes before exporting clean HTML
+        setEditMode(false);
+        const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([docHtml], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Downloaded updated index.html — ready for Vercel Drop!');
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       H. INITIALIZE ALL EVENT LISTENERS ON DOM READY
+       ------------------------------------------------------------------------ */
+    document.addEventListener('DOMContentLoaded', () => {
+      initFireflies();
+      initParallax();
+      initScrollSpy();
+      initEditMode();
+      renderArchiveCategory('projects');
+      renderComments();
+
+      // Folder Tab Buttons
+      document.querySelectorAll('.folder-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          renderArchiveCategory(btn.dataset.folder);
+        });
+      });
+
+      // Stats Quick Jump Links
+      document.querySelectorAll('[data-jump-tab]').forEach(link => {
+        link.addEventListener('click', () => {
+          renderArchiveCategory(link.dataset.jumpTab);
+        });
+      });
+
+      // Modal Close Events
+      document.getElementById('closeModalBtn').addEventListener('click', closeItemModal);
+      document.getElementById('closeModalSecondary').addEventListener('click', closeItemModal);
+      document.getElementById('itemModal').addEventListener('click', (e) => {
+        if (e.target.id === 'itemModal') closeItemModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeItemModal();
+      });
+
+      // Download CV Button (Generates a clean printable CV summary or replace with your PDF URL)
+      document.getElementById('downloadCvBtn').addEventListener('click', () => {
+        showToast('Tip: Link your Google Drive or PDF resume URL to this button!');
+      });
+
+      // Copy Email Button (Using execCommand fallback for iFrame compatibility)
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        const email = document.getElementById('contactEmailText').textContent.trim();
+        const tempInput = document.createElement('input');
+        tempInput.value = email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`Copied ${email} to clipboard!`);
+      });
+
+      // Guestbook Form Submission
+      document.getElementById('guestbookForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('visitorName');
+        const moodInput = document.getElementById('visitorMood');
+        const msgInput = document.getElementById('visitorMessage');
+
+        const name = nameInput.value.trim();
+        const message = msgInput.value.trim();
+        if (!name || !message) return;
+
+        const now = new Date();
+        const formattedDate = now.toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+
+        const comments = loadComments();
+        comments.unshift({
+          name,
+          mood: moodInput.value,
+          message,
+          date: formattedDate
+        });
+
+        saveComments(comments);
+        renderComments();
+        e.target.reset();
+        showToast('Thanks for signing the guestbook!');
+      });
+    });
+  </script>
+</body>
+</html>
